@@ -1,6 +1,6 @@
 import pytest
 
-from pyright.types import check_target
+from pyright_dtf.types import check_target
 
 
 def test_check_target() -> None:

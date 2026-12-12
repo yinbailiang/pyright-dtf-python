@@ -8,25 +8,25 @@ from functools import lru_cache
 
 from . import _mureq as mureq
 
-PYPI_API_URL: str = 'https://pypi.org/pypi/pyright/json'
+PYPI_API_URL: str = 'https://pypi.org/pypi/pyright-dtf/json'
 log: logging.Logger = logging.getLogger(__name__)
 
 
 def get_env_dir() -> Path:
     """Returns the directory that contains the nodeenv.
 
-    This first respects the `PYRIGHT_PYTHON_ENV_DIR` variable and delegates to `get_cache_dir()` otherwise.
+    This first respects the `PYRIGHT_DTF_ENV_DIR` variable and delegates to `get_cache_dir()` otherwise.
     """
-    env_dir = os.environ.get('PYRIGHT_PYTHON_ENV_DIR')
+    env_dir = os.environ.get('PYRIGHT_DTF_ENV_DIR')
     if env_dir is not None:
         return Path(env_dir)
 
-    return get_cache_dir() / 'pyright-python' / 'nodeenv'
+    return get_cache_dir() / 'pyright-dtf' / 'nodeenv'
 
 
 def get_cache_dir() -> Path:
     """Locate a user's cache directory, respects the XDG environment if present, otherwise defaults to `~/.cache`"""
-    custom = os.environ.get('PYRIGHT_PYTHON_CACHE_DIR')
+    custom = os.environ.get('PYRIGHT_DTF_CACHE_DIR')
     if custom is not None:
         return Path(custom)
 
@@ -61,7 +61,7 @@ def maybe_decode(data: Union[str, bytes]) -> str:
 
 @lru_cache(maxsize=None)
 def get_latest_version() -> Optional[str]:
-    """Returns the latest available version of pyright-python.
+    """Returns the latest available version of pyright-dtf.
 
     This relies on the JSON PyPi API, if PyPi is down or the user is offline then
     None is returned.
@@ -80,5 +80,5 @@ def get_latest_version() -> Optional[str]:
     if version.startswith('v'):
         version = version[1:]
 
-    log.debug('Latest pyright-python version is: %s', version)
+    log.debug('Latest pyright-dtf version is: %s', version)
     return version

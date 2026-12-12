@@ -22,9 +22,9 @@ log: logging.Logger = logging.getLogger(__name__)
 
 ENV_DIR: Path = get_env_dir()
 BINARIES_DIR: Path = get_bin_dir(env_dir=ENV_DIR)
-USE_GLOBAL_NODE = env_to_bool('PYRIGHT_PYTHON_GLOBAL_NODE', default=True)
-USE_NODEJS_WHEEL = env_to_bool('PYRIGHT_PYTHON_NODEJS_WHEEL', default=True)
-NODE_VERSION = os.environ.get('PYRIGHT_PYTHON_NODE_VERSION', default=None)
+USE_GLOBAL_NODE = env_to_bool('PYRIGHT_DTF_GLOBAL_NODE', default=True)
+USE_NODEJS_WHEEL = env_to_bool('PYRIGHT_DTF_NODEJS_WHEEL', default=True)
+NODE_VERSION = os.environ.get('PYRIGHT_DTF_NODE_VERSION', default=None)
 VERSION_RE = re.compile(r'\d+\.\d+\.\d+')
 
 

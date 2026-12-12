@@ -8,9 +8,9 @@ from unittest import mock
 import pytest
 from pytest_subprocess import FakeProcess
 
-import pyright
-import pyright.node
-from pyright.utils import maybe_decode
+import pyright_dtf
+import pyright_dtf.node
+from pyright_dtf.utils import maybe_decode
 
 if TYPE_CHECKING:
     from _pytest.capture import CaptureFixture  # pyright: ignore[reportPrivateImportUsage]
@@ -41,7 +41,7 @@ def test_target_version(
     fake_process.register_subprocess(  # pyright: ignore[reportUnknownMemberType]
         [node, '--version'], stdout=output
     )
-    assert pyright.node.version('node') == version
+    assert pyright_dtf.node.version('node') == version
 
 
 def test_target_version_not_found(
@@ -53,8 +53,8 @@ def test_target_version_not_found(
         [node, '--version'], stdout='hello world'
     )
 
-    with pytest.raises(pyright.errors.VersionCheckFailed) as exc:
-        pyright.node.version('node')
+    with pytest.raises(pyright_dtf.errors.VersionCheckFailed) as exc:
+        pyright_dtf.node.version('node')
 
     captured = capsys.readouterr()
     assert captured.out == ''
@@ -65,7 +65,7 @@ def test_target_version_not_found(
 def test_run_env_argument(tmp_path: Path) -> None:
     """Ensure the `run()` function can accept an `env` argument."""
     tmp_path.joinpath('test.js').write_text('console.log(process.env.MY_ENV_VAR)')
-    proc = pyright.node.run(
+    proc = pyright_dtf.node.run(
         'node',
         'test.js',
         env={**os.environ, 'MY_ENV_VAR': 'hello!'},
@@ -76,12 +76,12 @@ def test_run_env_argument(tmp_path: Path) -> None:
     assert maybe_decode(proc.stdout) == 'hello!\n'
 
 
-@mock.patch('pyright.node.NODE_VERSION', '13.1.0')
-@mock.patch('pyright.node.USE_GLOBAL_NODE', False)
-@mock.patch('pyright.node.USE_NODEJS_WHEEL', False)
+@mock.patch('pyright_dtf.node.NODE_VERSION', '13.1.0')
+@mock.patch('pyright_dtf.node.USE_GLOBAL_NODE', False)
+@mock.patch('pyright_dtf.node.USE_NODEJS_WHEEL', False)
 def test_node_version_env() -> None:
     """Ensure the custom version is respected."""
-    proc = pyright.node.run(
+    proc = pyright_dtf.node.run(
         'node',
         '--version',
         stdout=subprocess.PIPE,
@@ -91,20 +91,20 @@ def test_node_version_env() -> None:
     assert maybe_decode(proc.stdout).strip() == 'v13.1.0'
 
 
-@mock.patch('pyright.node.USE_GLOBAL_NODE', False)
-@mock.patch('pyright.node.USE_NODEJS_WHEEL', False)
-@mock.patch('pyright.node.NODE_VERSION', None)
-@mock.patch('pyright.node.BINARIES_DIR', pyright.node.BINARIES_DIR.joinpath('empty'))
+@mock.patch('pyright_dtf.node.USE_GLOBAL_NODE', False)
+@mock.patch('pyright_dtf.node.USE_NODEJS_WHEEL', False)
+@mock.patch('pyright_dtf.node.NODE_VERSION', None)
+@mock.patch('pyright_dtf.node.BINARIES_DIR', pyright_dtf.node.BINARIES_DIR.joinpath('empty'))
 def test_nodeenv_flaky_error(fake_process: FakeProcess) -> None:
     """A helpful error is raised when nodeenv fails."""
     fake_process.register_subprocess(  # pyright: ignore[reportUnknownMemberType]
-        [sys.executable, '-m', 'nodeenv', str(pyright.node.ENV_DIR)],
+        [sys.executable, '-m', 'nodeenv', str(pyright_dtf.node.ENV_DIR)],
         stdout='this thing is flaky',
         returncode=1,
     )
 
     with pytest.raises(RuntimeError, match=r'install pyright\[nodejs\]'):
-        pyright.node.run(
+        pyright_dtf.node.run(
             'node',
             '--version',
             stdout=subprocess.PIPE,
@@ -123,46 +123,46 @@ def test_update_path_env(tmp_path: Path) -> None:
     assert sep in {':', ';'}
 
     # no env
-    path = pyright.node._update_path_env(env=None, target_bin=target)
+    path = pyright_dtf.node._update_path_env(env=None, target_bin=target)
     assert path.startswith(f'{target.absolute()}{sep}')
 
     # env without PATH
-    path = pyright.node._update_path_env(
+    path = pyright_dtf.node._update_path_env(
         env={'FOO': 'bar'},
         target_bin=target,
     )
     assert path.startswith(f'{target.absolute()}{sep}')
 
     # env with empty PATH
-    path = pyright.node._update_path_env(
+    path = pyright_dtf.node._update_path_env(
         env={'PATH': ''},
         target_bin=target,
     )
     assert path.startswith(f'{target.absolute()}{sep}')
 
     # env with set PATH without the separator postfix
-    path = pyright.node._update_path_env(
+    path = pyright_dtf.node._update_path_env(
         env={'PATH': '/foo'},
         target_bin=target,
     )
     assert path == f'{target.absolute()}{sep}/foo'
 
     # env with set PATH with the separator as a prefix
-    path = pyright.node._update_path_env(
+    path = pyright_dtf.node._update_path_env(
         env={'PATH': f'{sep}/foo'},
         target_bin=target,
     )
     assert path == f'{target.absolute()}{sep}/foo'
 
     # returned env included non PATH environment variables
-    path = pyright.node._update_path_env(
+    path = pyright_dtf.node._update_path_env(
         env={'PATH': '/foo', 'FOO': 'bar'},
         target_bin=target,
     )
     assert path == f'{target.absolute()}{sep}/foo'
 
     # accepts a custom path separator
-    path = pyright.node._update_path_env(
+    path = pyright_dtf.node._update_path_env(
         env={'PATH': '/foo'},
         target_bin=target,
         sep='---',

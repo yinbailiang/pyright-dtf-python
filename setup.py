@@ -8,7 +8,7 @@ with open('README.md', 'r') as f:
     readme = f.read()
 
 version = ''
-with open('src/pyright/_version.py') as f:
+with open('src/pyright_dtf/_version.py') as f:
     match = re.search(r'^__version__\s*=\s*[\'"]([^\'"]*)[\'"]', f.read(), re.MULTILINE)
     if not match:
         raise RuntimeError('version is not set')
@@ -31,19 +31,19 @@ extras = {
 }
 
 setup(
-    name='pyright',
+    name='pyright-dtf',
     version=version,
-    author='Robert Craigie',
-    maintainer='Robert Craigie',
+    author='yinbailiang',
+    maintainer='yinbailiang',
     license='MIT',
-    url='https://github.com/RobertCraigie/pyright-python',
-    description='Command line wrapper for pyright',
+    url='https://github.com/yinbailiang/pyright-python',
+    description='Command line wrapper for the pyright-dtf type checker',
     install_requires=requirements,
     long_description=readme,
     long_description_content_type='text/markdown',
     packages=find_packages(
         where='src',
-        include=['pyright', 'pyright.*'],
+        include=['pyright_dtf', 'pyright_dtf.*'],
     ),
     package_dir={'': 'src'},
     package_data={'': ['py.typed', 'dist/**']},
@@ -52,10 +52,10 @@ setup(
     zip_safe=False,
     entry_points={
         'console_scripts': [
-            'pyright=pyright.cli:entrypoint',
-            'pyright-python=pyright.cli:entrypoint',
-            'pyright-langserver=pyright.langserver:entrypoint',
-            'pyright-python-langserver=pyright.langserver:entrypoint',
+            'pyright-dtf=pyright_dtf.cli:entrypoint',
+            'pyright-dtf-python=pyright_dtf.cli:entrypoint',
+            'pyright-dtf-langserver=pyright_dtf.langserver:entrypoint',
+            'pyright-dtf-python-langserver=pyright_dtf.langserver:entrypoint',
         ],
     },
     extras_require={
@@ -63,8 +63,8 @@ setup(
         'all': [req for requirements in extras.values() for req in requirements],
     },
     project_urls={
-        'Source': 'https://github.com/RobertCraigie/pyright-python',
-        'Tracker': 'https://github.com/RobertCraigie/pyright-python/issues',
+        'Source': 'https://github.com/yinbailiang/pyright-python',
+        'Tracker': 'https://github.com/yinbailiang/pyright-python/issues',
     },
     classifiers=[
         'Development Status :: 5 - Production/Stable',

@@ -43,7 +43,7 @@ RUN \
     fi
 
 USER pyright
-WORKDIR /home/pyright/pyright-python
+WORKDIR /home/pyright/pyright-dtf
 ENV PATH="/home/pyright/.local/bin:${PATH}"
 
 COPY --chown=pyright:pyright . .
@@ -53,7 +53,7 @@ RUN pip install --upgrade pip && \
 
 RUN pip install -U -r dev-requirements.txt
 
-ENV PYRIGHT_PYTHON_DEBUG="1"
+ENV PYRIGHT_DTF_DEBUG="1"
 
 # This has the side-effect of downing the node binaries
 # and will fail if the CLI cannot be ran

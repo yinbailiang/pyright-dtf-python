@@ -4,7 +4,7 @@
 
 FROM winamd64/python:3.10
 
-WORKDIR /home/runner/pyright-python
+WORKDIR /home/runner/pyright-dtf
 
 # https://github.com/docker-library/python/issues/359
 RUN certutil -generateSSTFromWU roots.sst; certutil -addstore -f root roots.sst;  del roots.sst
@@ -14,7 +14,7 @@ COPY . .
 RUN pip install .
 RUN pip install -U -r dev-requirements.txt
 
-ENV PYRIGHT_PYTHON_DEBUG="1"
+ENV PYRIGHT_DTF_DEBUG="1"
 
 # This has the side-effect of downing the node binaries
 # and will fail if the CLI cannot be ran

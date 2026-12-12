@@ -6,7 +6,7 @@ import subprocess
 
 def test_entry_point() -> None:
     proc = subprocess.run(
-        ['pyright-langserver'],
+        ['pyright-dtf-langserver'],
         check=False,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
@@ -18,7 +18,7 @@ def test_entry_point() -> None:
 
 def test_user_special_characters() -> None:
     proc = subprocess.run(
-        ['pyright-langserver'],
+        ['pyright-dtf-langserver'],
         check=False,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,

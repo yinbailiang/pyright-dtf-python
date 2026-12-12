@@ -136,3 +136,7 @@ dmypy.json
 
 # Cython debug symbols
 cython_debug/
+
+# bundled CLI (downloaded by scripts/download_pyright.py)
+src/pyright_dtf/dist/
+.venv/
