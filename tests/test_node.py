@@ -103,7 +103,7 @@ def test_nodeenv_flaky_error(fake_process: FakeProcess) -> None:
         returncode=1,
     )
 
-    with pytest.raises(RuntimeError, match=r'install pyright\[nodejs\]'):
+    with pytest.raises(RuntimeError, match=r'install pyright-dtf\[nodejs\]'):
         pyright_dtf.node.run(
             'node',
             '--version',
