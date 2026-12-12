@@ -24,9 +24,6 @@ with open('requirements.txt', 'r') as f:
 
 
 extras = {
-    'dev': [
-        'twine>=3.4.1',
-    ],
     'nodejs': ['nodejs-wheel-binaries'],
 }
 
@@ -34,9 +31,11 @@ setup(
     name='pyright-dtf',
     version=version,
     author='yinbailiang',
+    author_email='yinbailiang@foxmail.com',
     maintainer='yinbailiang',
+    maintainer_email='yinbailiang@foxmail.com',
     license='MIT',
-    url='https://github.com/yinbailiang/pyright-python',
+    url='https://github.com/yinbailiang/pyright-dtf-python',
     description='Command line wrapper for the pyright-dtf type checker',
     install_requires=requirements,
     long_description=readme,
@@ -63,8 +62,8 @@ setup(
         'all': [req for requirements in extras.values() for req in requirements],
     },
     project_urls={
-        'Source': 'https://github.com/yinbailiang/pyright-python',
-        'Tracker': 'https://github.com/yinbailiang/pyright-python/issues',
+        'Source': 'https://github.com/yinbailiang/pyright-dtf-python',
+        'Tracker': 'https://github.com/yinbailiang/pyright-dtf-python/issues',
     },
     classifiers=[
         'Development Status :: 5 - Production/Stable',

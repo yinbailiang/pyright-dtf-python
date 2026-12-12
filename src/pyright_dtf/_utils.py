@@ -9,7 +9,7 @@ log: logging.Logger = logging.getLogger(__name__)
 def install_pyright(args: tuple[object, ...], *, quiet: bool | None) -> Path:
     """Returns the path to the bundled pyright-dtf CLI.
 
-    Unlike the upstream pyright-python wrapper, the CLI is always bundled in the
+    Unlike the upstream wrapper, the CLI is always bundled in the
     wheel; there is no runtime download or npm installation.
     """
     _ = (args, quiet)

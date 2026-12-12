@@ -93,7 +93,7 @@ def _install_node_env() -> None:
         subprocess.run(args, check=True)
     except subprocess.CalledProcessError as exc:
         raise RuntimeError(
-            'nodeenv failed; for more reliable node.js binaries try `pip install pyright[nodejs]`'
+            'nodeenv failed; for more reliable node.js binaries try `pip install pyright-dtf[nodejs]`'
         ) from exc
 
 

@@ -8,12 +8,12 @@ import pyright_dtf
 from pyright_dtf._utils import install_pyright
 from pyright_dtf._version import __release_tag__, __pyright_version__
 
-VERSION_REGEX = re.compile(r'pyright (?P<version>\d+\.\d+\.\d+)')
+VERSION_REGEX = re.compile(r'pyright-dtf (?P<version>\d+\.\d+\.\d+)')
 
 
 def test_version_metadata() -> None:
     assert pyright_dtf.__pyright_version__ == __pyright_version__
-    assert __release_tag__ == f'v{__pyright_version__}-dtf.4'
+    assert __release_tag__ == f'v{__pyright_version__}-dtf.6'
 
 
 def test_bundled_cli_exists() -> None:

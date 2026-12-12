@@ -51,7 +51,8 @@ jobs:
     needs: build
     if: startsWith(github.ref, 'refs/tags/') && vars.PUBLISH_PYPI == 'true'
     runs-on: ubuntu-latest
-    environment: pypi
+    # No `environment:` here: the PyPI pending publisher leaves its optional
+    # environment name blank, so the OIDC token must not carry an environment claim.
     permissions:
       id-token: write
     steps:

@@ -7,6 +7,9 @@ A Python command-line wrapper around **pyright-dtf**, a fork of
 [Microsoft pyright](https://github.com/microsoft/pyright) that implements
 declarative type functions (DTF) as a proposed Python typing feature.
 
+This repository is [`yinbailiang/pyright-dtf-python`](https://github.com/yinbailiang/pyright-dtf-python);
+it publishes the `pyright-dtf` package on PyPI.
+
 > This project is not affiliated with Microsoft in any way, shape, or form.
 
 The wheel bundles the matching `pyright-dtf` CLI, so no Node package manager or
@@ -31,7 +34,9 @@ your project using the bundled DTF-enabled CLI, so files using declarative type
 functions type check with full support:
 
 ```python
-from typing import TypeForm
+from typing import TypeForm, TypeVar
+
+T = TypeVar('T')
 
 class ToList:
     def __class_getitem__(cls, item: TypeForm[tuple[T]]) -> TypeForm[list[T]]: ...
@@ -39,6 +44,18 @@ class ToList:
 
 See the [pyright-dtf repository](https://github.com/yinbailiang/pyright-dtf) for
 the language feature documentation and the DTF specification.
+
+## Pre-commit
+
+Add the hook to `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/yinbailiang/pyright-dtf-python
+    rev: v1.1.415
+    hooks:
+      - id: pyright-dtf
+```
 
 ## Language server
 
@@ -58,8 +75,8 @@ Node.js is located using, in order:
 
 Additional environment variables:
 
-- `PYRIGHT_DTF_NODE_VERSION` – Node.js version used by `nodeenv`
-  (default `20.19.1`).
+- `PYRIGHT_DTF_NODE_VERSION` – Node.js version used by `nodeenv` when it is
+  selected.
 - `PYRIGHT_DTF_CACHE_DIR` – cache location.
 - `PYRIGHT_DTF_DEBUG` – set to `1` for verbose wrapper logging.
 - `PYRIGHT_DTF_TARBALL` – only used by `scripts/download_pyright.py` when
@@ -69,7 +86,7 @@ Additional environment variables:
 ## Development
 
 ```bash
-pip install -e .
+pip install -e '.[nodejs]' pytest pytest-subprocess ruff
 python scripts/download_pyright.py --force
 pytest
 python -m build
