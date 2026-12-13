@@ -90,11 +90,16 @@ Additional environment variables:
 
 ## Development
 
+The project uses [uv](https://docs.astral.sh/uv/); `uv sync` installs the
+package in editable mode together with the development dependencies.
+
 ```bash
-pip install -e '.[nodejs]' pytest pytest-subprocess ruff
-python scripts/download_pyright.py --force
-pytest
-python -m build
+uv sync
+uv run python scripts/download_pyright.py --force
+uv run pytest
+uv run ruff check .
+uv run ruff format --check
+uv build
 ```
 
 ## Credits

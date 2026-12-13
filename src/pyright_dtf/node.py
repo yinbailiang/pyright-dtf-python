@@ -14,6 +14,8 @@ from pathlib import Path
 from functools import lru_cache
 from typing_extensions import Literal, assert_never
 
+import certifi
+
 from . import errors
 from .types import Target, check_target
 from .utils import env_to_bool, get_bin_dir, get_env_dir, maybe_decode
@@ -89,8 +91,13 @@ def _install_node_env() -> None:
     args.append(str(ENV_DIR))
     log.debug('Running command with args: %s', args)
 
+    # Some environments ship no usable default CA bundle (for example,
+    # NixOS). Fall back to certifi so nodeenv can download Node over HTTPS.
+    env = os.environ.copy()
+    env.setdefault('SSL_CERT_FILE', certifi.where())
+
     try:
-        subprocess.run(args, check=True)
+        subprocess.run(args, check=True, env=env)
     except subprocess.CalledProcessError as exc:
         raise RuntimeError(
             'nodeenv failed; for more reliable node.js binaries try `pip install pyright-dtf[nodejs]`'
