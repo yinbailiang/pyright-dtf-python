@@ -3,7 +3,7 @@
 ![PyPI](https://img.shields.io/pypi/v/pyright-dtf)
 ![Supported python versions](https://img.shields.io/pypi/pyversions/pyright-dtf)
 
-A Python command-line wrapper around **pyright-dtf**, a fork of
+A Python command-line wrapper around [**pyright-dtf**](https://github.com/yinbailiang/pyright-dtf), a fork of
 [Microsoft pyright](https://github.com/microsoft/pyright) that implements
 declarative type functions (DTF) as a proposed Python typing feature.
 
