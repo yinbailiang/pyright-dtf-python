@@ -10,9 +10,15 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
+import certifi
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 VERSION_FILE = ROOT_DIR / 'src' / 'pyright_dtf' / '_version.py'
 DIST_DIR = VERSION_FILE.parent / 'dist'
+
+# Some environments ship no usable default CA bundle (for example, NixOS).
+# Fall back to certifi when downloading the CLI tarball.
+os.environ.setdefault('SSL_CERT_FILE', certifi.where())
 
 
 def _read_version(name: str) -> str:
