@@ -13,7 +13,7 @@ VERSION_REGEX = re.compile(r'pyright-dtf (?P<version>\d+\.\d+\.\d+)')
 
 def test_version_metadata() -> None:
     assert pyright_dtf.__pyright_version__ == __pyright_version__
-    assert __release_tag__ == f'v{__pyright_version__}-dtf.8'
+    assert __release_tag__ == f'v{__pyright_version__}-dtf.9'
 
 
 def test_bundled_cli_exists() -> None:
