@@ -12,8 +12,9 @@ it publishes the `pyright-dtf` package on PyPI.
 
 > This project is not affiliated with Microsoft in any way, shape, or form.
 
-The wheel bundles the matching `pyright-dtf` CLI, so no Node package manager or
-network access is required at runtime; only a Node.js runtime is needed.
+The wheel bundles the matching `pyright-dtf` CLI. Like upstream pyright, it uses
+an existing Node.js runtime when available and otherwise installs a private Node
+with `nodeenv` on first run, so Node does not need to be installed up front.
 
 ## Installation
 
@@ -63,15 +64,19 @@ repos:
 pyright-dtf-langserver --stdio
 ```
 
+## Node.js
+
+Node.js is resolved in this order:
+
+1. `PYRIGHT_DTF_GLOBAL_NODE` – set to `0` to skip a `node` executable from
+   `PATH` (default on).
+2. `PYRIGHT_DTF_NODEJS_WHEEL` – set to `0` to skip the optional
+   `nodejs-wheel-binaries` extra (`pip install 'pyright-dtf[nodejs]'`).
+3. `nodeenv` – installs a private Node in `PYRIGHT_DTF_ENV_DIR`
+   (default: a per-user cache directory). This is what a plain
+   `pip install pyright-dtf` does on first run when no global Node exists.
+
 ## Configuration
-
-Node.js is located using, in order:
-
-1. `PYRIGHT_DTF_GLOBAL_NODE` – path to a specific `node` executable.
-2. `PYRIGHT_DTF_NODEJS_WHEEL` – set to `1` to use the `nodejs-wheel-binaries`
-   extra (`pip install 'pyright-dtf[nodejs]'`).
-3. `nodeenv` – an isolated Node installation in `PYRIGHT_DTF_ENV_DIR`
-   (default: a per-user cache directory).
 
 Additional environment variables:
 
